@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="keywords" content="Diffusion-based Data Augmentation">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NaviDiffuser: Tackling Multi-Objective Robot Navigation by Weight Range Guided Diffusion Model</title>
+  <!-- Existing links and meta tags -->
+  <style>
+    * {
+        box-sizing: border-box; /* Include padding and borders in the width calculation */
+    }
+    body, html {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden; /* Prevents horizontal scrolling */
+    }
+    .section, .hero {
+    margin-bottom: 20px; /* Adds space between sections */
+    padding: 20px; /* Padding inside the sections */
+    background-color: #fff; /* White background for each section */
+    box-shadow: 0 0 10px #999; /* Shadow around the sections for a bounded appearance */
+    border-radius: 15px; /* Rounded corners */
+    width: 65%; /* Adjust width to match your layout needs */
+    margin: 25px auto; /* Centering the section with automatic horizontal margins */
+    }
+
+    @media (max-width: 768px) { /* Adjustments for tablets and smaller */
+        .section, .hero {
+            width: 95%; /* Wider sections on smaller screens */
+        }
+    }
+
+    .container {
+        width: 100%; /* Ensure the container takes full width */
+        max-width: 100%; /* Prevents the container from exceeding the width of its parent */
+        padding: 0; /* No padding inside the container to allow full-width sections */
+        margin: 0 auto; /* Center the container */
+    }
+
+    .footer {
+    padding: 40px 0; /* Adds vertical padding */
+    }
+    figure, .image, .image-caption {
+        width: 100%;
+        max-width: 100%; /* Prevents any element from exceeding the screen width */
+    }
+    .image-caption {
+        font-size: 3.5vw; /* Responsive font size appropriate for most devices */
+        padding: 10px;
+        text-align: center;
+        line-height: 1.2;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    @media (max-width: 400px) {
+        .image-caption {
+            font-size: 5vw; /* Smaller font size for smaller devices */
+            padding: 5px;
+        }
+    }
+    .footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+    width: 100%;
+  }
+
+  .footer .container {
+      text-align: center;
+  }
+
+  .footer .columns {
+      justify-content: center;
+      text-align: center;
+  }
+
+  .footer .content, .footer .column {
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex: 1;
+  }
+  .image-caption {
+        font-size: calc(11.5px + 0.28vw); /* Ensures a minimum of 16px font size while still scaling with viewport width */
+  }
+  .table.is-hoverable tr:hover {
+        background-color: #ffffff ;
+    }
+  .table.is-hoverable tr:hover {
+      background-color: #f2f2f2 !important; /* Adding !important to test overriding issues */
+  }
+</style>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <!-- /* repeating here because some setting get run over */ -->
+  <style>
+  .image-caption {
+    font-size: calc(11.5px + 0.28vw); /* Ensures a minimum of 16px font size while still scaling with viewport width */
+  }
+  .table.is-hoverable tr:hover {
+      background-color: #f2f2f2 !important;
+  }
+</style>
+</head>
+<body>
+ 
+
+<section class="hero space-background has-text-black">
+  <div class="hero-body space-background-overlay">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title has-text-black">NaviDiffuser: Tackling Multi-Objective Robot Navigation by Weight Range Guided Diffusion Model</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Xuyang Zhang, Ziyang Feng, Quecheng Qiu, Jie Peng, Haoyu Li, Jianmin Ji</span>
+        </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">School of Computer Science and Technology, University of Science and Technology of China; Institute of Artificial Intelligence, Hefei Comprehensive National Science Center, China</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="#"
+                  class="external-link button is-normal is-rounded is-purple">
+                  <span class="icon">
+                      <i class="fas fa-graduation-cap"></i>
+                  </span>
+                  <span>IROS 2025</span>
+                </a>
+              </span>
+            </div>
+            <br>
+            <p class="is-size-5 publication-title has-text-black">
+              NaviDiffuser introduces a novel 'Filtering Before Learning' paradigm using a classifier-guided diffusion model for multi-objective robot navigation. It leverages coarse, intuitive 'Weight Range' labels to generate human-preferred action sequences, enabling stable, real-time, and adaptable planning.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Method Overview -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Method Overview</h2>
+        <div class="content has-text-justified">
+          <p>
+            NaviDiffuser introduces a novel 'Filtering Before Learning' paradigm to address multi-objective robot navigation by leveraging a classifier-guided diffusion model. Instead of requiring precise, fixed weights for objectives like reaching a goal, avoiding obstacles, and moving smoothly, we propose a 'Weight Range' classification label that captures human preferences in a coarse, intuitive manner. This label guides the diffusion model to generate action sequences aligned with user intent. The model dynamically adjusts the importance of each objective based on real-time observations—such as increasing safety distance when a pedestrian is nearby—without explicit reconfiguration. By simplifying the preference-to-policy mapping into classifiable constraints, NaviDiffuser enables stable learning and high-quality planning under diverse and changing human preferences.
+          </p>
+        </div>
+        <figure class="image" id="fig-method">
+          <!-- width = 2015, height = 667 -->
+          <img src="assets/NaviDiffuser-picture-1.png" class="center" style="display: block; margin: auto; max-width: 80%; height: auto;">
+          <figcaption class="image-caption">
+            Pipeline of NaviDiffuser approach. It consists of two closed flows: a large-scale, slow-inference World Part flow (the brown line on the upper side), and a smaller, faster Planning Part flow (the green line on the lower side).
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Network Architecture -->
+<section class="section" style="padding-top: 24px; padding-bottom: 24px;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Network Architecture</h2>
+        <div class="content has-text-justified">
+          <p>
+            The architecture consists of two diffusion-based Transformer networks: the World Part and the Planning Part. Both share an identical encoder structure, enabling knowledge transfer from the larger, more comprehensive World Part to the faster Planning Part. The World Part models full decision sequences (states, actions, rewards) from historical inputs and generates diverse future trajectories, serving as a learned world model. The Planning Part, optimized for speed, outputs only action sequences conditioned on the Weight Range label. The diffusion process in both uses a step token concatenated into the decoder input, allowing consistent encoder caching across denoising steps. Denoising Diffusion Implicit Models (DDIM) are applied to reduce inference iterations. The classifier guidance mechanism uses the Weight Range label to steer generation toward human-preferred behaviors, while the Transformer backbone enables long-horizon, foresighted planning.
+          </p>
+        </div>
+        <figure class="image" id="fig-architecture">
+          <!-- width = 914, height = 402 -->
+          <img src="assets/NaviDiffuser-picture-5.png" class="center" style="display: block; margin: auto; max-width: 85%; height: auto;">
+          <figcaption class="image-caption">
+            Our network architecture. The symbol ' × ' represents the concatenation of sequences. ' + ' and ' -' represent the addition and subtraction of sequences' tokens respectively.
+          </figcaption>
+        </figure>
+        <figure class="image" id="fig-table1">
+          <!-- width = 1042, height = 625 -->
+          <img src="assets/NaviDiffuser-table-1.png" style="display: block; margin: auto; max-width: 85%; height: auto;">
+          <figcaption class="image-caption">
+            Hyperparameters of World and Planning Parts
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Training Pipeline -->
+<section class="section" style="padding-top: 20px; padding-bottom: 20px;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Training Pipeline</h2>
+        <div class="content has-text-justified">
+          <p>
+            Training proceeds in three stages. First, the World Part is trained on raw decision sequences from an offline dataset collected via PPO in Img-Env, where sequences are split into historical and future segments. A binary label indicates whether the future segment leads to termination or continuation. Second, the Planning Part inherits the trained encoder from the World Part to bootstrap its understanding of navigation dynamics. Its decoder is trained using Weight Range labels derived from average reward vectors per sequence. For high-reward sequences (top 10% in batch), diverse Weight Range labels are sampled to encourage robust generalization. Third, the Planning Part is fine-tuned using augmented data: failed trajectories from the dataset are repaired by the World Part under continuation labels (c=1), expanding the training distribution with safer, successful paths.
+          </p>
+        </div>
+        <figure class="image" id="fig-training">
+          <!-- width = 281, height = 230 -->
+          <img src="assets/NaviDiffuser-picture-2.png" class="center" style="display: block; margin: auto; max-width: 85%; height: auto;">
+          <figcaption class="image-caption">
+            Distribution of the reward vector in our dataset.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Simulation Results -->
+<section class="section" style="padding-top: 20px; padding-bottom: 20px;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Simulation Results</h2>
+        <div class="content has-text-justified">
+          <p>
+            NaviDiffuser achieves state-of-the-art performance across Static Img-Env, BARN, and Dynamic Img-Env. It attains arrival rates of 90.2%, 70.0%, and 65.7% respectively, surpassing all baselines including DWA, PPO, NoMaD, and E-MO. Notably, it outperforms PPO despite being trained on PPO-generated data, demonstrating its ability to distill and enhance expert policies. In Dynamic Img-Env, NaviDiffuser shows strong zero-shot generalization with lower collision rates (Coll D: 25.2%) and higher success than alternatives. Ablation studies confirm that shared encoder parameters and data augmentation significantly boost performance. The model maintains a practical planning frequency (101ms per step), enabled by architecture compression and DDIM. Importantly, performance remains stable across imprecise Weight Range inputs, validating user-friendly adaptability.
+          </p>
+        </div>
+        <figure class="image" id="fig-results-trajectories">
+          <!-- width = 915, height = 381 -->
+          <img src="assets/NaviDiffuser-picture-11.png" style="display: block; margin: auto; max-width: 85%; height: auto;">
+          <figcaption class="image-caption">
+            NaviDiffuser's trajectories with different Weight Range labels. Colored rectangles represent the robot's trajectory, where the color is every step's reward vector. Orange circles represent the pedestrian. Black areas indicate static obstacles. Arrival rates with different Weight Ranges.
+          </figcaption>
+        </figure>
+        <figure class="image" id="fig-table2">
+          <!-- width = 1048, height = 1355 -->
+          <img src="assets/NaviDiffuser-table-2.png" style="display: block; margin: auto; max-width: 85%; height: auto;">
+          <figcaption class="image-caption">
+            Performance of our approach and baselines. The numbers from top to bottom in each row represent the results in Static Img-Env, BARN, and Dynamic Img-Env.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Real-world Validation -->
+<section class="section" style="padding-top: 20px; padding-bottom: 20px;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Real-world Validation</h2>
+        <div class="content has-text-justified">
+          <p>
+            We deploy NaviDiffuser on a TRACER MINI robot in four real-world scenarios: Line, S-shape, U-shape, and Dynamic-U. Across 20 total trials (5 per scenario), NaviDiffuser achieves a 100% success rate with zero collisions and zero timeouts. In contrast, PPO fails in dynamic and narrow environments (75% success), and DWA experiences collisions in tight turns (90% success). NaviDiffuser maintains smooth, efficient navigation with an average linear velocity of 0.479 m/s and low angular velocity (0.285 rad/s). Its real-world reward profile shows superior obstacle avoidance (r_o Avg: 5.062) while maintaining goal progress, confirming that the method generalizes robustly from simulation to physical deployment without fine-tuning.
+          </p>
+        </div>
+        <figure class="image" id="fig-realworld">
+          <!-- width = 440, height = 332 -->
+          <img src="assets/NaviDiffuser-picture-14.png" style="display: block; margin: auto; max-width: 88%; height: auto;">
+          <figcaption class="image-caption">
+            Real-world testing environment.
+          </figcaption>
+        </figure>
+        <figure class="image" id="fig-table3">
+          <!-- width = 920, height = 510 -->
+          <img src="assets/NaviDiffuser-table-3.png" style="display: block; margin: auto; max-width: 88%; height: auto;">
+          <figcaption class="image-caption">
+            Performance of our approach and baselines in the real world.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{zhang2024navidiffuser,
+  title={NaviDiffuser: Tackling Multi-Objective Robot Navigation by Weight Range Guided Diffusion Model},
+  author={Zhang, Xuyang and Feng, Ziyang and Qiu, Quecheng and Peng, Jie and Li, Haoyu and Ji, Jianmin},
+  booktitle={International Conference on Intelligent Robots and Systems (IROS)},
+  year={2025},
+  organization={IEEE}
+}</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a 
+            <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">
+              Creative Commons Attribution-ShareAlike 4.0 International License.
+            </a> 
+            The website template is from the 
+            <a href="https://github.com/nerfies/nerfies.github.io">
+              Nerfies
+            </a> 
+            project page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

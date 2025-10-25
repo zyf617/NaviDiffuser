@@ -1,0 +1,111 @@
+<div class="table-container">
+  <table class="table">
+    <thead>
+      <tr>
+        <th rowspan="3"></th>
+        <th colspan="1">Ours</th>
+        <th colspan="1">PPO</th>
+        <th colspan="1">DWA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Succ</th>
+        <td>1.000</td>
+        <td>0.750</td>
+        <td>0.900</td>
+      </tr>
+      <tr>
+        <th scope="row">Coll<sub>g</sub></th>
+        <td>0.000</td>
+        <td>0.100</td>
+        <td>0.100</td>
+      </tr>
+      <tr>
+        <th scope="row">Coll<sub>D</sub></th>
+        <td>0.000</td>
+        <td>0.050</td>
+        <td>0.000</td>
+      </tr>
+      <tr>
+        <th scope="row">Stuck</th>
+        <td>0.000</td>
+        <td>0.100</td>
+        <td>0.000</td>
+      </tr>
+      <tr>
+        <th scope="row">v m/s</th>
+        <td>0.479</td>
+        <td>0.333</td>
+        <td>0.581</td>
+      </tr>
+      <tr>
+        <th scope="row">w rad/s</th>
+        <td>0.285</td>
+        <td>0.486</td>
+        <td>0.280</td>
+      </tr>
+      <tr>
+        <th scope="row">r<sup>g</sup><sub>Avg</sub></th>
+        <td>3.775</td>
+        <td>2.032</td>
+        <td>3.884</td>
+      </tr>
+      <tr>
+        <th scope="row">r<sup>o</sup><sub>Avg</sub></th>
+        <td>5.062</td>
+        <td>5.005</td>
+        <td>3.727</td>
+      </tr>
+      <tr>
+        <th scope="row">r<sup>s</sup><sub>Avg</sub></th>
+        <td>8.891</td>
+        <td>8.888</td>
+        <td>8.963</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .table-container {
+    overflow-x: auto;
+    margin: 20px 0;
+  }
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Times New Roman', serif;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .table th, .table td {
+    padding: 8px;
+    border-bottom: 1px solid black;
+    text-align: center;
+  }
+  .table th {
+    font-weight: bold;
+  }
+  .table tr {
+    border-bottom: 1px solid black;
+  }
+  .table tr:last-child {
+    border-bottom: 2px solid black;
+  }
+  .table th[rowspan="3"] {
+    width: 150px;
+    vertical-align: middle;
+    text-align: right;
+  }
+  .table th[colspan="1"] {
+    text-align: center;
+  }
+  .table th[colspan="1"] {
+    width: 100px;
+  }
+  .table td {
+    text-align: center;
+  }
+</style>

@@ -1,0 +1,125 @@
+<div class="table-container">
+  <table class="table">
+    <thead>
+      <tr>
+        <th rowspan="1">Hyperparameter</th>
+        <th colspan="1">World Part</th>
+        <th colspan="1">Planning Part</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Number of encoder layers</th>
+        <td>6</td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <th scope="row">Number of decoder layers</th>
+        <td>8</td>
+        <td>4</td>
+      </tr>
+      <tr>
+        <th scope="row">Number of attention heads</th>
+        <td>12</td>
+        <td>12</td>
+      </tr>
+      <tr>
+        <th scope="row">Embedding dimension</th>
+        <td>768</td>
+        <td>768</td>
+      </tr>
+      <tr>
+        <th scope="row">Denoising step</th>
+        <td>50</td>
+        <td>20</td>
+      </tr>
+      <tr>
+        <th scope="row">DDIM step</th>
+        <td>25</td>
+        <td>10</td>
+      </tr>
+      <tr>
+        <th scope="row">Beta schedule</th>
+        <td>cosine</td>
+        <td>cosine</td>
+      </tr>
+      <tr>
+        <th scope="row">Batch size</th>
+        <td>256</td>
+        <td>256</td>
+      </tr>
+      <tr>
+        <th scope="row">Context length</th>
+        <td>8</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <th scope="row">Dropout</th>
+        <td>0.01</td>
+        <td>0.01</td>
+      </tr>
+      <tr>
+        <th scope="row">Learning rate</th>
+        <td>10<sup>−4</sup></td>
+        <td>10<sup>−4</sup></td>
+      </tr>
+      <tr>
+        <th scope="row">Weight decay</th>
+        <td>10<sup>−4</sup></td>
+        <td>10<sup>−4</sup></td>
+      </tr>
+      <tr>
+        <th scope="row">Linear learning rate warmup</th>
+        <td>10<sup>4</sup></td>
+        <td>10<sup>4</sup></td>
+      </tr>
+      <tr>
+        <th scope="row">Training steps</th>
+        <td>5 × 10<sup>5</sup></td>
+        <td>2 × 10<sup>5</sup></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .table-container {
+    overflow-x: auto;
+    margin: 20px 0;
+  }
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Times New Roman', serif;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .table th, .table td {
+    padding: 8px;
+    border-bottom: 1px solid black;
+    text-align: left;
+  }
+  .table th {
+    font-weight: bold;
+  }
+  .table tr {
+    border-bottom: 1px solid black;
+  }
+  .table tr:last-child {
+    border-bottom: 2px solid black;
+  }
+  .table th[rowspan="1"] {
+    width: 300px;
+    vertical-align: middle;
+  }
+  .table th[colspan="1"] {
+    text-align: center;
+  }
+  .table th[colspan="1"] {
+    width: 150px;
+  }
+  .table td {
+    text-align: center;
+  }
+</style>
